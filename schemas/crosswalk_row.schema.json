@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Crosswalk Row",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["row_id", "source_ref", "source_text_summary", "hummbl_primitive", "mapping_type", "rationale", "confidence", "receipt_id"],
+  "properties": {
+    "row_id": {"type": "string", "minLength": 1},
+    "source_ref": {"type": "string", "minLength": 1},
+    "source_text_summary": {"type": "string", "minLength": 1},
+    "hummbl_primitive": {"type": "string", "minLength": 1},
+    "mapping_type": {"type": "string", "enum": ["direct", "partial", "gap", "conflict", "not_applicable"]},
+    "rationale": {"type": "string", "minLength": 1},
+    "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+    "gap_or_conflict": {"type": ["string", "null"]},
+    "receipt_id": {"type": "string", "minLength": 1}
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "row_id": "crosswalk-row-valid-0001",
+  "source_ref": "example-framework:control-1",
+  "source_text_summary": "The external control requires recorded accountability for a decision.",
+  "hummbl_primitive": "receipt",
+  "mapping_type": "partial",
+  "rationale": "The control aligns with receipt creation, but the external text may not require HUMMBL-style replay fields.",
+  "confidence": 0.7,
+  "gap_or_conflict": "Replay metadata may need additional interpretation.",
+  "receipt_id": "crosswalk-receipt-0001"
+}

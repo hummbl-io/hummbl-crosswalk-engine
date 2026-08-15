@@ -7,7 +7,7 @@ permissions:
 
 jobs:
   auto-merge:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Linux, hummbl-ci]
     if: github.actor == 'dependabot[bot]'
     steps:
       - name: Fetch Dependabot metadata

@@ -1,6 +1,6 @@
 repo:
   name: hummbl-crosswalk-engine
-  owner: hummbl-dev
+  owner: hummbl-io
   visibility: private
   phase: "-1-admission"
   status: incubating

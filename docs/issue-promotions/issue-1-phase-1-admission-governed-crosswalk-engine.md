@@ -2,7 +2,7 @@
 
 Status: draft PR promotion
 Source issue: #1
-Issue URL: https://github.com/hummbl-dev/hummbl-crosswalk-engine/issues/1
+Issue URL: https://github.com/hummbl-io/hummbl-crosswalk-engine/issues/1
 Issue title: Phase -1 Admission — governed crosswalk engine
 Last issue update: 2026-06-28T03:14:09Z
 Labels: admission, bootstrap, governance, cluster/phase-minus-1, priority/P3

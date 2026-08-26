@@ -8,3 +8,16 @@ dist/
 build/
 .env
 node_modules/
+
+# Secrets — never commit credentials
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+*.p12
+*.pfx
+credentials
+credentials.json
+*.keystore
+*.jks

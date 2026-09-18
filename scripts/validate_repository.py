@@ -13,8 +13,8 @@ REQUIRED = [
     "CONSTITUTION.md",
     "AGENTS.md",
     "hummbl.repo.yaml",
-    "docs/admission.md",
-    "docs/consolidation-plan.md",
+    "docs/research/admission.md",
+    "docs/architecture/consolidation-plan.md",
     "_receipts/bootstrap.jsonl",
 ]
 

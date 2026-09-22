@@ -37,7 +37,7 @@ def check_jsonl() -> list[str]:
                 continue
             try:
                 json.loads(line)
-            except Exception as exc:
+            except json.JSONDecodeError as exc:
                 failures.append(f"invalid JSONL: {rel(path)}:{lineno}: {exc}")
     return failures
 

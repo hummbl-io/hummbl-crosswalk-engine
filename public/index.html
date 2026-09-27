@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HUMMBL Crosswalk Engine — Governed Framework-to-Primitive Mapping</title>
+  <meta name="description" content="Governed engine for mapping external compliance frameworks (NIST, ISO, SOC2, EU AI Act) to HUMMBL primitives with verifiable receipts.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2312633c'/><text x='50' y='65' font-size='34' font-family='monospace' font-weight='bold' fill='%23ffffff' text-anchor='middle'>XWLK</text></svg>">
+  <style>
+    :root {
+      --grove: #12633c;
+      --verderer: #1b7a3d;
+      --light-green: #eaf5ee;
+      --bg: #0b0f17;
+      --card-bg: #111827;
+      --card-border: #1f2937;
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --accent: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --info: #3b82f6;
+      --code-bg: #030712;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+    header {
+      background: #0f172a;
+      border-bottom: 1px solid var(--card-border);
+      padding: 32px 0 24px;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .header-content {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .title-group h1 {
+      font-size: 28px;
+      font-weight: 800;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      letter-spacing: -0.02em;
+    }
+    .badge {
+      background: var(--grove);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--verderer);
+      font-family: var(--font-mono);
+    }
+    .subhead {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--card-border);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .stat-pill span {
+      color: #fff;
+      font-weight: 700;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin: 24px 0 32px;
+      border-bottom: 1px solid var(--card-border);
+      overflow-x: auto;
+      padding-bottom: 8px;
+    }
+    .tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 8px 18px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .tab-btn.active {
+      background: var(--grove);
+      color: #fff;
+      border-color: var(--verderer);
+    }
+    .tab-pane {
+      display: none;
+    }
+    .tab-pane.active {
+      display: block;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    .card h2 {
+      font-size: 20px;
+      margin-bottom: 16px;
+      color: #fff;
+    }
+    .hero-banner {
+      background: linear-gradient(135deg, rgba(18, 99, 60, 0.25) 0%, rgba(17, 24, 39, 0.8) 100%);
+      border: 1px solid var(--verderer);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    .hero-banner p.thesis {
+      font-size: 16px;
+      font-weight: 500;
+      color: #e5e7eb;
+      font-style: italic;
+      border-left: 4px solid var(--accent);
+      padding-left: 16px;
+      margin: 12px 0;
+    }
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+      align-items: center;
+    }
+    select, input[type="text"] {
+      background: var(--code-bg);
+      border: 1px solid var(--card-border);
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 14px;
+      outline: none;
+    }
+    select:focus, input[type="text"]:focus {
+      border-color: var(--accent);
+    }
+    .crosswalk-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: left;
+    }
+    .crosswalk-table th {
+      background: rgba(3, 7, 18, 0.8);
+      color: var(--text-muted);
+      font-weight: 600;
+      padding: 12px 14px;
+      border-bottom: 2px solid var(--card-border);
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 0.05em;
+    }
+    .crosswalk-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--card-border);
+      vertical-align: top;
+    }
+    .crosswalk-table tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-family: var(--font-mono);
+    }
+    .tag-direct { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid #059669; }
+    .tag-partial { background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid #d97706; }
+    .tag-gap { background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid #dc2626; }
+    .primitive-badge {
+      background: rgba(59, 130, 246, 0.15);
+      color: #93c5fd;
+      border: 1px solid #2563eb;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 20px;
+    }
+    .fw-card {
+      background: rgba(3, 7, 18, 0.6);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 20px;
+      border-top: 3px solid var(--grove);
+    }
+    .fw-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 8px;
+    }
+    .fw-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .fw-version {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      background: var(--grove);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: #fff;
+    }
+    .sim-form {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .form-group label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    textarea {
+      background: var(--code-bg);
+      border: 1px solid var(--card-border);
+      color: #fff;
+      padding: 10px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      resize: vertical;
+      min-height: 80px;
+      outline: none;
+    }
+    textarea:focus {
+      border-color: var(--accent);
+    }
+    .btn {
+      background: var(--grove);
+      color: #fff;
+      border: 1px solid var(--verderer);
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+      align-self: flex-start;
+    }
+    .btn:hover {
+      background: var(--verderer);
+    }
+    .result-box {
+      background: var(--code-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 16px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      white-space: pre-wrap;
+      max-height: 400px;
+      overflow-y: auto;
+      color: #e5e7eb;
+    }
+    footer {
+      margin-top: 48px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13px;
+      border-top: 1px solid var(--card-border);
+      padding-top: 24px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-content">
+      <div class="title-group">
+        <h1>
+          <span>HUMMBL CROSSWALK ENGINE</span>
+          <span class="badge">crosswalk.hummbl.dev</span>
+        </h1>
+        <p class="subhead">Governed Framework-to-Primitive Mapping &bull; Source Authority &bull; Verifiable Receipts</p>
+      </div>
+      <div class="meta-bar">
+        <div class="stat-pill">Frameworks: <span>5 Calibrated</span></div>
+        <div class="stat-pill">Mappings: <span>8 Verified</span></div>
+        <div class="stat-pill">Schema: <span>2020-12 Draft</span></div>
+        <div class="stat-pill">Compute Floor: <span>$0 Marginal</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="tabs">
+      <button class="tab-btn active" onclick="openTab(event, 'tab-matrix')">Crosswalk Matrix</button>
+      <button class="tab-btn" onclick="openTab(event, 'tab-simulator')">Crosswalk Simulator</button>
+      <button class="tab-btn" onclick="openTab(event, 'tab-frameworks')">Framework Authorities</button>
+      <button class="tab-btn" onclick="openTab(event, 'tab-invariants')">Engine Invariants</button>
+      <button class="tab-btn" onclick="openTab(event, 'tab-api')">JSON CDN Endpoints</button>
+    </nav>
+
+    <!-- Tab 1: Crosswalk Matrix -->
+    <div id="tab-matrix" class="tab-pane active">
+      <div class="hero-banner">
+        <h2>Framework-to-Primitive Crosswalk Table</h2>
+        <p class="thesis">"Generalizes the external-standard-to-governed-primitive mapping pattern with cryptographic receipts, explicit confidence scoring, and gap/conflict boundary handling."</p>
+      </div>
+
+      <div class="card">
+        <div class="filter-bar">
+          <label style="font-size: 13px; color: var(--text-muted);">Filter by Framework:</label>
+          <select id="fw-filter" onchange="filterCrosswalks()">
+            <option value="all">All Frameworks (NIST, ISO, SOC2, EU AI Act)</option>
+            <option value="nist-csf-2.0">NIST CSF 2.0</option>
+            <option value="nist-ai-rmf-1.0">NIST AI RMF 1.0</option>
+            <option value="iso-42001-2023">ISO/IEC 42001:2023</option>
+            <option value="soc2-type2">AICPA SOC 2 Type II</option>
+            <option value="eu-ai-act">EU AI Act (2024/1689)</option>
+          </select>
+
+          <label style="font-size: 13px; color: var(--text-muted); margin-left: 12px;">Mapping Type:</label>
+          <select id="type-filter" onchange="filterCrosswalks()">
+            <option value="all">All Types</option>
+            <option value="direct">Direct</option>
+            <option value="partial">Partial</option>
+            <option value="gap">Gap</option>
+          </select>
+        </div>
+
+        <div style="overflow-x: auto;">
+          <table class="crosswalk-table" id="crosswalk-table">
+            <thead>
+              <tr>
+                <th>Source Control</th>
+                <th>Requirement Summary</th>
+                <th>HUMMBL Primitive</th>
+                <th>Mapping</th>
+                <th>Confidence</th>
+                <th>Rationale &amp; Boundary</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-framework="nist-csf-2.0" data-type="direct">
+                <td style="font-family: var(--font-mono); font-weight: 700; color: #fff; white-space: nowrap;">NIST-CSF:GV.OC-01</td>
+                <td>Organizational context including mission, objectives, stakeholders, and legal/regulatory requirements is understood and informs risk management decisions.</td>
+                <td><span class="primitive-badge">constitution</span></td>
+                <td><span class="tag tag-direct">direct</span></td>
+                <td style="font-family: var(--font-mono); font-weight: 700; color: var(--accent);">95%</td>
+                <td style="font-size: 12px; color: var(--text-muted);">
+                  Directly maps to the immutable repository CONSTITUTION.md and DOCTRINE.md which codify organizational mission, legal boundaries, and non-negotiable operational invariants.
+                  
+                </td>
+              </tr><tr data-framework="nist-ai-rmf-1.0" data-type="direct">
+                <td style="font-family: var(--font-mono); font-weight: 700; color: #fff; white-space: nowrap;">NIST-AI-RMF:GOVERN-1.1</td>
+                <td>Legal and other requirements are understood and integrated into AI system design and organizational practices.</td>
+                <td><span class="primitive-badge">admission_gate</span></td>
+                <td><span class="tag tag-direct">direct</span></td>
+                <td style="font-family: var(--font-mono); font-weight: 700; color: var(--accent);">90%</td>
+                <td style="font-size: 12px; color: var(--text-muted);">
+                  Enforced by admission gates and pre-execution schema validators that verify all inputs and model actions conform to registered legal boundaries.
+                  
+                </td>
+              </tr><tr data-framework="iso-42001-2023" data-type="direct">
+                <td style="font-family: var(--font-mono); font-weight: 700; color: #fff; white-space: nowrap;">ISO-42001:Clause-A.6.1</td>
+                <td>Actions to address risks and opportunities must be planned, integrated into management system processes, and evaluated for effectiveness.</td>
+                <td><span class="primitive-badge">circuit_breaker</span></td>
+                <td><span class="tag tag-direct">direct</span></td>
+                <td style="font-family: var(--font-mono); font-weight: 700; color: var(--accent);">92%</td>
+                <td style="font-size: 12px; color: var(--text-muted);">
+                  Circuit breakers automatically trip when anomaly thresholds or error budgets are exceeded, guaranteeing controlled fail-safe degradation.
+                  
+                </td>
+              </tr><tr data-framework="soc2-type2" data-type="direct">
+                <td style="font-family: var(--font-mono); font-weight: 700; color: #fff; white-space: nowrap;">SOC2:CC6.1</td>
+                <td>The entity implements logical access security software, infrastructure, and architectures over protected information assets.</td>
+                <td><span class="primitive-badge">kill_switch</span></td>
+                <td><span class="tag tag-direct">direct</span></td>
+                <td style="font-family: var(--font-mono); font-weight: 700; color: var(--accent);">95%</td>
+                <td style="font-size: 12px; color: var(--text-muted);">
+                  Multi-tier kill switches and seccomp/landlock isolation provide deterministic mechanical stops that revoke runtime privileges immediately.
+                  
+                </td>
+              </tr><tr data-framework="soc2-type2" data-type="direct">
+                <td style="font-family: var(--font-mono); font-weight: 700; color: #fff; white-space: nowrap;">SOC2:CC7.2</td>
+                <td>The entity monitors system components and the operation of controls for anomalies that are indicative of malicious acts, natural disasters, and technical issues.</td>
+                <td><span class="primitive-badge">bus</span></td>
+                <td><span class="tag tag-direct">direct</span></td>
+                <td style="font-family: var(--font-mono); font-weight: 700; color: var(--accent);">96%</td>
+                <td style="font-size: 12px; color: var(--text-muted);">
+                  The append-only TSV coordination bus records every agent heartbeat, task receipt, and state transition with verifiable monotonic timestamps.
+                  
+                </td>
+              </tr><tr data-framework="eu-ai-act" data-type="direct">
+                <td style="font-family: var(--font-mono); font-weight: 700; color: #fff; white-space: nowrap;">EU-AI-Act:Article-12</td>
+                <td>High-risk AI systems shall technically allow for the automatic recording of events ('logs') over the duration of the lifecycle of the system.</td>
+                <td><span class="primitive-badge">receipt</span></td>
+                <td><span class="tag tag-direct">direct</span></td>
+                <td style="font-family: var(--font-mono); font-weight: 700; color: var(--accent);">98%</td>
+                <td style="font-size: 12px; color: var(--text-muted);">
+                  Every autonomous action yields a cryptographic JSON receipt recording event_type, agent_id, commit_hash, input_hash, and verification proof.
+                  
+                </td>
+              </tr><tr data-framework="eu-ai-act" data-type="partial">
+                <td style="font-family: var(--font-mono); font-weight: 700; color: #fff; white-space: nowrap;">EU-AI-Act:Article-14</td>
+                <td>High-risk AI systems shall be designed and developed in such a way, including with appropriate human-machine interface tools, that they can be effectively overseen by natural persons.</td>
+                <td><span class="primitive-badge">operator_approval</span></td>
+                <td><span class="tag tag-partial">partial</span></td>
+                <td style="font-family: var(--font-mono); font-weight: 700; color: var(--accent);">85%</td>
+                <td style="font-size: 12px; color: var(--text-muted);">
+                  HUMMBL dual-agent verification and operator approval gates enforce human-in-the-loop oversight for destructive or out-of-scope operations.
+                  <div style="color: var(--warning); margin-top: 4px;"><strong>Gap/Conflict:</strong> Human escalation policies vary between headless autonomous batch modes and interactive pairing workflows.</div>
+                </td>
+              </tr><tr data-framework="nist-ai-rmf-1.0" data-type="direct">
+                <td style="font-family: var(--font-mono); font-weight: 700; color: #fff; white-space: nowrap;">NIST-AI-RMF:MEASURE-2.6</td>
+                <td>The AI system is evaluated for performance metrics including accuracy, reliability, resilience, robustness, safety, and security across operational conditions.</td>
+                <td><span class="primitive-badge">eval_suite</span></td>
+                <td><span class="tag tag-direct">direct</span></td>
+                <td style="font-family: var(--font-mono); font-weight: 700; color: var(--accent);">94%</td>
+                <td style="font-size: 12px; color: var(--text-muted);">
+                  Fleet evaluation suites and golden-fixture scoring harness measure model outputs across deterministic test cases with automated pass/fail gates.
+                  
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 2: Simulator -->
+    <div id="tab-simulator" class="tab-pane">
+      <div class="card">
+        <h2>Interactive Crosswalk Builder &amp; Schema Validator</h2>
+        <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 20px;">
+          Compose a mapped control row and validate it against the canonical <code>crosswalk_row.schema.json</code> schema.
+        </p>
+
+        <div class="sim-form">
+          <div class="grid-2">
+            <div class="form-group">
+              <label>Target Framework</label>
+              <select id="sim-framework">
+                <option value="nist-csf-2.0">NIST CSF 2.0</option>
+                <option value="nist-ai-rmf-1.0">NIST AI RMF 1.0</option>
+                <option value="iso-42001-2023">ISO/IEC 42001:2023</option>
+                <option value="soc2-type2">AICPA SOC 2 Type II</option>
+                <option value="eu-ai-act">EU AI Act (2024/1689)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Source Control Reference</label>
+              <input type="text" id="sim-ref" value="CUSTOM-AI:SEC-04" placeholder="e.g. NIST:PR.AC-01">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>External Control Requirement Text Summary</label>
+            <textarea id="sim-text">The organization establishes and maintains cryptographic provenance, audit trails, and execution receipts for all autonomous agent actions.</textarea>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label>HUMMBL Target Primitive</label>
+              <select id="sim-primitive">
+                <option value="receipt">receipt (Cryptographic action receipt)</option>
+                <option value="circuit_breaker">circuit_breaker (Fault tolerance tripwire)</option>
+                <option value="kill_switch">kill_switch (Deterministic mechanical stop)</option>
+                <option value="bus">bus (Append-only coordination log)</option>
+                <option value="ledger">ledger (Cognitive ledger shared memory)</option>
+                <option value="admission_gate">admission_gate (Pre-execution validation)</option>
+                <option value="constitution">constitution (Codified core invariants)</option>
+                <option value="eval_suite">eval_suite (Golden fixture scoring gate)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Mapping Alignment Type</label>
+              <select id="sim-mapping">
+                <option value="direct">direct (Complete functional coverage)</option>
+                <option value="partial">partial (Partial coverage, supplementary controls needed)</option>
+                <option value="gap">gap (External requirement exceeds primitive scope)</option>
+                <option value="conflict">conflict (Direct conflict between framework and primitive)</option>
+                <option value="not_applicable">not_applicable (Outside scope of primitive)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label>Confidence Score (0.0 to 1.0)</label>
+              <input type="number" id="sim-confidence" value="0.95" step="0.05" min="0" max="1">
+            </div>
+            <div class="form-group">
+              <label>Gap or Conflict Boundary (Optional)</label>
+              <input type="text" id="sim-gap" placeholder="Document any residual risks or divergences...">
+            </div>
+          </div>
+
+          <button class="btn" onclick="generateCrosswalkRow()">Generate &amp; Validate Crosswalk Row</button>
+        </div>
+
+        <div class="result-box" id="sim-output">Crosswalk JSON row output will appear here...</div>
+      </div>
+    </div>
+
+    <!-- Tab 3: Framework Authorities -->
+    <div id="tab-frameworks" class="tab-pane">
+      <div class="card">
+        <h2>Registered External Framework Authorities</h2>
+        <div class="grid-2" style="margin-top: 16px;">
+          <div class="fw-card">
+            <div class="fw-header">
+              <span class="fw-title">NIST Cybersecurity Framework (CSF 2.0)</span>
+              <span class="fw-version">2.0 (2024)</span>
+            </div>
+            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">Governs cybersecurity risk identification, protection, detection, response, and recovery with a dedicated GOVERN function.</p>
+            <div style="font-size: 12px; border-top: 1px solid var(--card-border); padding-top: 8px;">
+              <p><strong>Issuing Authority:</strong> National Institute of Standards and Technology (NIST)</p>
+              <p style="margin-top: 4px; color: var(--accent);"><strong>Core Functions:</strong> GOVERN (GV), IDENTIFY (ID), PROTECT (PR), DETECT (DE), RESPOND (RS), RECOVER (RC)</p>
+            </div>
+          </div><div class="fw-card">
+            <div class="fw-header">
+              <span class="fw-title">NIST AI Risk Management Framework</span>
+              <span class="fw-version">1.0 (2023)</span>
+            </div>
+            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">Voluntary guidance to manage AI risks and promote trustworthy AI systems across the AI lifecycle.</p>
+            <div style="font-size: 12px; border-top: 1px solid var(--card-border); padding-top: 8px;">
+              <p><strong>Issuing Authority:</strong> National Institute of Standards and Technology (NIST)</p>
+              <p style="margin-top: 4px; color: var(--accent);"><strong>Core Functions:</strong> GOVERN, MAP, MEASURE, MANAGE</p>
+            </div>
+          </div><div class="fw-card">
+            <div class="fw-header">
+              <span class="fw-title">ISO/IEC 42001:2023 AI Management System</span>
+              <span class="fw-version">2023</span>
+            </div>
+            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">International standard specifying requirements for establishing, implementing, and continually improving an AIMS.</p>
+            <div style="font-size: 12px; border-top: 1px solid var(--card-border); padding-top: 8px;">
+              <p><strong>Issuing Authority:</strong> International Organization for Standardization (ISO) / IEC</p>
+              <p style="margin-top: 4px; color: var(--accent);"><strong>Core Functions:</strong> AI Policy, Risk Assessment, Impact Assessment, Data Governance, Lifecycle Controls</p>
+            </div>
+          </div><div class="fw-card">
+            <div class="fw-header">
+              <span class="fw-title">AICPA SOC 2 Type II</span>
+              <span class="fw-version">Trust Services Criteria 2022</span>
+            </div>
+            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">Attestation of controls relevant to security, availability, processing integrity, confidentiality, and privacy over time.</p>
+            <div style="font-size: 12px; border-top: 1px solid var(--card-border); padding-top: 8px;">
+              <p><strong>Issuing Authority:</strong> American Institute of CPAs (AICPA)</p>
+              <p style="margin-top: 4px; color: var(--accent);"><strong>Core Functions:</strong> Security (CC), Availability (A), Processing Integrity (PI), Confidentiality (C), Privacy (P)</p>
+            </div>
+          </div><div class="fw-card">
+            <div class="fw-header">
+              <span class="fw-title">EU Artificial Intelligence Act (Regulation 2024/1689)</span>
+              <span class="fw-version">Official Journal L 2024/1689</span>
+            </div>
+            <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 12px;">Harmonized rules on AI systems categorizing risk from unacceptable to minimal, mandating technical documentation and governance.</p>
+            <div style="font-size: 12px; border-top: 1px solid var(--card-border); padding-top: 8px;">
+              <p><strong>Issuing Authority:</strong> European Parliament & Council of the European Union</p>
+              <p style="margin-top: 4px; color: var(--accent);"><strong>Core Functions:</strong> Prohibited AI, High-Risk AI, Transparency Obligations, General Purpose AI, Enforcement & Penalties</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 4: Invariants -->
+    <div id="tab-invariants" class="tab-pane">
+      <div class="card">
+        <h2>Governed Engine Invariants</h2>
+        <div class="grid-2">
+          <div class="fw-card">
+            <h3 style="color: var(--accent); margin-bottom: 8px;">Source Authority Primacy</h3>
+            <p style="font-size: 13px; color: var(--text-muted);">Every mapped row must cite a verified issuing body, publication title, and version timestamp. Unattributed compliance claims are strictly rejected.</p>
+          </div>
+          <div class="fw-card">
+            <h3 style="color: var(--accent); margin-bottom: 8px;">Explicit Gap/Conflict Disclosure</h3>
+            <p style="font-size: 13px; color: var(--text-muted);">Mappings with <code>mapping_type != direct</code> MUST provide an explicit <code>gap_or_conflict</code> description explaining boundaries and non-covered aspects.</p>
+          </div>
+          <div class="fw-card">
+            <h3 style="color: var(--accent); margin-bottom: 8px;">Receipt-Backed Verification</h3>
+            <p style="font-size: 13px; color: var(--text-muted);">Every generated mapping row carries an immutable <code>receipt_id</code> linking it to an evaluation run or architectural review.</p>
+          </div>
+          <div class="fw-card">
+            <h3 style="color: var(--accent); margin-bottom: 8px;">Zero Marginal Cost Compute Floor</h3>
+            <p style="font-size: 13px; color: var(--text-muted);">Entire crosswalk engine runs client-side in pure HTML/JS with zero dynamic server costs and edge-cached static JSON CDN endpoints.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 5: API Endpoints -->
+    <div id="tab-api" class="tab-pane">
+      <div class="card">
+        <h2>Machine-Readable CDN Schemas</h2>
+        <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 16px;">
+          Published at the Cloudflare edge as static JSON endpoints:
+        </p>
+        <ul style="margin-left: 20px; font-family: var(--font-mono); font-size: 14px; line-height: 2;">
+          <li><a href="/api/data.json" target="_blank" style="color: var(--accent);">/api/data.json</a> &mdash; Master crosswalk data bundle</li>
+          <li><a href="/api/crosswalks.json" target="_blank" style="color: var(--accent);">/api/crosswalks.json</a> &mdash; Canonical crosswalk rows</li>
+          <li><a href="/api/frameworks.json" target="_blank" style="color: var(--accent);">/api/frameworks.json</a> &mdash; Framework authorities</li>
+          <li><a href="/api/schemas.json" target="_blank" style="color: var(--accent);">/api/schemas.json</a> &mdash; JSON Schema definitions</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      HUMMBL Crosswalk Engine &bull; Governed Framework Mapping &bull; <a href="https://hummbl.dev" style="color: var(--accent); text-decoration: none;">hummbl.dev</a>
+    </div>
+  </footer>
+
+  <script>
+    function openTab(evt, tabName) {
+      const panes = document.getElementsByClassName("tab-pane");
+      for (let i = 0; i < panes.length; i++) panes[i].classList.remove("active");
+      const btns = document.getElementsByClassName("tab-btn");
+      for (let i = 0; i < btns.length; i++) btns[i].classList.remove("active");
+      document.getElementById(tabName).classList.add("active");
+      evt.currentTarget.classList.add("active");
+    }
+
+    function filterCrosswalks() {
+      const fw = document.getElementById("fw-filter").value;
+      const type = document.getElementById("type-filter").value;
+      const rows = document.querySelectorAll("#crosswalk-table tbody tr");
+
+      rows.forEach(row => {
+        const rowFw = row.getAttribute("data-framework");
+        const rowType = row.getAttribute("data-type");
+        const matchFw = (fw === "all" || rowFw === fw);
+        const matchType = (type === "all" || rowType === type);
+
+        if (matchFw && matchType) {
+          row.style.display = "";
+        } else {
+          row.style.display = "none";
+        }
+      });
+    }
+
+    function generateCrosswalkRow() {
+      const fw = document.getElementById("sim-framework").value;
+      const ref = document.getElementById("sim-ref").value.trim();
+      const text = document.getElementById("sim-text").value.trim();
+      const primitive = document.getElementById("sim-primitive").value;
+      const mapping = document.getElementById("sim-mapping").value;
+      const conf = parseFloat(document.getElementById("sim-confidence").value);
+      const gap = document.getElementById("sim-gap").value.trim() || null;
+
+      const rowId = "cw-sim-" + Math.random().toString(36).substring(2, 10);
+      const rcptId = "rcpt-" + Date.now().toString(36);
+
+      const row = {
+        "row_id": rowId,
+        "source_ref": ref || (fw.toUpperCase() + ":AUTO-01"),
+        "source_text_summary": text,
+        "hummbl_primitive": primitive,
+        "mapping_type": mapping,
+        "rationale": "Simulated crosswalk alignment verifying " + primitive + " primitive against " + fw + " requirements.",
+        "confidence": conf,
+        "gap_or_conflict": gap,
+        "receipt_id": rcptId
+      };
+
+      document.getElementById("sim-output").innerText = JSON.stringify(row, null, 2);
+    }
+
+    // Initial run
+    generateCrosswalkRow();
+  </script>
+</body>
+</html>

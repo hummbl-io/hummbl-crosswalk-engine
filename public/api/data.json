@@ -1,0 +1,184 @@
+{
+  "title": "HUMMBL Crosswalk Engine",
+  "subdomain": "crosswalk.hummbl.dev",
+  "version": "0.1.0",
+  "status": "incubating",
+  "canonicality": "candidate",
+  "frameworks_count": 5,
+  "crosswalk_rows_count": 8,
+  "frameworks": [
+    {
+      "framework_id": "nist-csf-2.0",
+      "name": "NIST Cybersecurity Framework (CSF 2.0)",
+      "version": "2.0 (2024)",
+      "source_authority": "National Institute of Standards and Technology (NIST)",
+      "retrieved_at": "2026-01-15T00:00:00Z",
+      "description": "Governs cybersecurity risk identification, protection, detection, response, and recovery with a dedicated GOVERN function.",
+      "primary_functions": [
+        "GOVERN (GV)",
+        "IDENTIFY (ID)",
+        "PROTECT (PR)",
+        "DETECT (DE)",
+        "RESPOND (RS)",
+        "RECOVER (RC)"
+      ]
+    },
+    {
+      "framework_id": "nist-ai-rmf-1.0",
+      "name": "NIST AI Risk Management Framework",
+      "version": "1.0 (2023)",
+      "source_authority": "National Institute of Standards and Technology (NIST)",
+      "retrieved_at": "2026-02-10T00:00:00Z",
+      "description": "Voluntary guidance to manage AI risks and promote trustworthy AI systems across the AI lifecycle.",
+      "primary_functions": [
+        "GOVERN",
+        "MAP",
+        "MEASURE",
+        "MANAGE"
+      ]
+    },
+    {
+      "framework_id": "iso-42001-2023",
+      "name": "ISO/IEC 42001:2023 AI Management System",
+      "version": "2023",
+      "source_authority": "International Organization for Standardization (ISO) / IEC",
+      "retrieved_at": "2026-03-01T00:00:00Z",
+      "description": "International standard specifying requirements for establishing, implementing, and continually improving an AIMS.",
+      "primary_functions": [
+        "AI Policy",
+        "Risk Assessment",
+        "Impact Assessment",
+        "Data Governance",
+        "Lifecycle Controls"
+      ]
+    },
+    {
+      "framework_id": "soc2-type2",
+      "name": "AICPA SOC 2 Type II",
+      "version": "Trust Services Criteria 2022",
+      "source_authority": "American Institute of CPAs (AICPA)",
+      "retrieved_at": "2026-02-20T00:00:00Z",
+      "description": "Attestation of controls relevant to security, availability, processing integrity, confidentiality, and privacy over time.",
+      "primary_functions": [
+        "Security (CC)",
+        "Availability (A)",
+        "Processing Integrity (PI)",
+        "Confidentiality (C)",
+        "Privacy (P)"
+      ]
+    },
+    {
+      "framework_id": "eu-ai-act",
+      "name": "EU Artificial Intelligence Act (Regulation 2024/1689)",
+      "version": "Official Journal L 2024/1689",
+      "source_authority": "European Parliament & Council of the European Union",
+      "retrieved_at": "2026-04-12T00:00:00Z",
+      "description": "Harmonized rules on AI systems categorizing risk from unacceptable to minimal, mandating technical documentation and governance.",
+      "primary_functions": [
+        "Prohibited AI",
+        "High-Risk AI",
+        "Transparency Obligations",
+        "General Purpose AI",
+        "Enforcement & Penalties"
+      ]
+    }
+  ],
+  "crosswalk_rows": [
+    {
+      "row_id": "cw-nist-csf-gv-oc-01",
+      "framework_id": "nist-csf-2.0",
+      "source_ref": "NIST-CSF:GV.OC-01",
+      "source_text_summary": "Organizational context including mission, objectives, stakeholders, and legal/regulatory requirements is understood and informs risk management decisions.",
+      "hummbl_primitive": "constitution",
+      "mapping_type": "direct",
+      "rationale": "Directly maps to the immutable repository CONSTITUTION.md and DOCTRINE.md which codify organizational mission, legal boundaries, and non-negotiable operational invariants.",
+      "confidence": 0.95,
+      "gap_or_conflict": null,
+      "receipt_id": "rcpt-cw-001"
+    },
+    {
+      "row_id": "cw-nist-ai-rmf-gov-1.1",
+      "framework_id": "nist-ai-rmf-1.0",
+      "source_ref": "NIST-AI-RMF:GOVERN-1.1",
+      "source_text_summary": "Legal and other requirements are understood and integrated into AI system design and organizational practices.",
+      "hummbl_primitive": "admission_gate",
+      "mapping_type": "direct",
+      "rationale": "Enforced by admission gates and pre-execution schema validators that verify all inputs and model actions conform to registered legal boundaries.",
+      "confidence": 0.9,
+      "gap_or_conflict": null,
+      "receipt_id": "rcpt-cw-002"
+    },
+    {
+      "row_id": "cw-iso-42001-a6-1",
+      "framework_id": "iso-42001-2023",
+      "source_ref": "ISO-42001:Clause-A.6.1",
+      "source_text_summary": "Actions to address risks and opportunities must be planned, integrated into management system processes, and evaluated for effectiveness.",
+      "hummbl_primitive": "circuit_breaker",
+      "mapping_type": "direct",
+      "rationale": "Circuit breakers automatically trip when anomaly thresholds or error budgets are exceeded, guaranteeing controlled fail-safe degradation.",
+      "confidence": 0.92,
+      "gap_or_conflict": null,
+      "receipt_id": "rcpt-cw-003"
+    },
+    {
+      "row_id": "cw-soc2-cc6-1",
+      "framework_id": "soc2-type2",
+      "source_ref": "SOC2:CC6.1",
+      "source_text_summary": "The entity implements logical access security software, infrastructure, and architectures over protected information assets.",
+      "hummbl_primitive": "kill_switch",
+      "mapping_type": "direct",
+      "rationale": "Multi-tier kill switches and seccomp/landlock isolation provide deterministic mechanical stops that revoke runtime privileges immediately.",
+      "confidence": 0.95,
+      "gap_or_conflict": null,
+      "receipt_id": "rcpt-cw-004"
+    },
+    {
+      "row_id": "cw-soc2-cc7-2",
+      "framework_id": "soc2-type2",
+      "source_ref": "SOC2:CC7.2",
+      "source_text_summary": "The entity monitors system components and the operation of controls for anomalies that are indicative of malicious acts, natural disasters, and technical issues.",
+      "hummbl_primitive": "bus",
+      "mapping_type": "direct",
+      "rationale": "The append-only TSV coordination bus records every agent heartbeat, task receipt, and state transition with verifiable monotonic timestamps.",
+      "confidence": 0.96,
+      "gap_or_conflict": null,
+      "receipt_id": "rcpt-cw-005"
+    },
+    {
+      "row_id": "cw-eu-ai-art-12",
+      "framework_id": "eu-ai-act",
+      "source_ref": "EU-AI-Act:Article-12",
+      "source_text_summary": "High-risk AI systems shall technically allow for the automatic recording of events ('logs') over the duration of the lifecycle of the system.",
+      "hummbl_primitive": "receipt",
+      "mapping_type": "direct",
+      "rationale": "Every autonomous action yields a cryptographic JSON receipt recording event_type, agent_id, commit_hash, input_hash, and verification proof.",
+      "confidence": 0.98,
+      "gap_or_conflict": null,
+      "receipt_id": "rcpt-cw-006"
+    },
+    {
+      "row_id": "cw-eu-ai-art-14",
+      "framework_id": "eu-ai-act",
+      "source_ref": "EU-AI-Act:Article-14",
+      "source_text_summary": "High-risk AI systems shall be designed and developed in such a way, including with appropriate human-machine interface tools, that they can be effectively overseen by natural persons.",
+      "hummbl_primitive": "operator_approval",
+      "mapping_type": "partial",
+      "rationale": "HUMMBL dual-agent verification and operator approval gates enforce human-in-the-loop oversight for destructive or out-of-scope operations.",
+      "confidence": 0.85,
+      "gap_or_conflict": "Human escalation policies vary between headless autonomous batch modes and interactive pairing workflows.",
+      "receipt_id": "rcpt-cw-007"
+    },
+    {
+      "row_id": "cw-nist-ai-rmf-meas-2.6",
+      "framework_id": "nist-ai-rmf-1.0",
+      "source_ref": "NIST-AI-RMF:MEASURE-2.6",
+      "source_text_summary": "The AI system is evaluated for performance metrics including accuracy, reliability, resilience, robustness, safety, and security across operational conditions.",
+      "hummbl_primitive": "eval_suite",
+      "mapping_type": "direct",
+      "rationale": "Fleet evaluation suites and golden-fixture scoring harness measure model outputs across deterministic test cases with automated pass/fail gates.",
+      "confidence": 0.94,
+      "gap_or_conflict": null,
+      "receipt_id": "rcpt-cw-008"
+    }
+  ]
+}

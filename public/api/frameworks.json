@@ -1,0 +1,77 @@
+[
+  {
+    "framework_id": "nist-csf-2.0",
+    "name": "NIST Cybersecurity Framework (CSF 2.0)",
+    "version": "2.0 (2024)",
+    "source_authority": "National Institute of Standards and Technology (NIST)",
+    "retrieved_at": "2026-01-15T00:00:00Z",
+    "description": "Governs cybersecurity risk identification, protection, detection, response, and recovery with a dedicated GOVERN function.",
+    "primary_functions": [
+      "GOVERN (GV)",
+      "IDENTIFY (ID)",
+      "PROTECT (PR)",
+      "DETECT (DE)",
+      "RESPOND (RS)",
+      "RECOVER (RC)"
+    ]
+  },
+  {
+    "framework_id": "nist-ai-rmf-1.0",
+    "name": "NIST AI Risk Management Framework",
+    "version": "1.0 (2023)",
+    "source_authority": "National Institute of Standards and Technology (NIST)",
+    "retrieved_at": "2026-02-10T00:00:00Z",
+    "description": "Voluntary guidance to manage AI risks and promote trustworthy AI systems across the AI lifecycle.",
+    "primary_functions": [
+      "GOVERN",
+      "MAP",
+      "MEASURE",
+      "MANAGE"
+    ]
+  },
+  {
+    "framework_id": "iso-42001-2023",
+    "name": "ISO/IEC 42001:2023 AI Management System",
+    "version": "2023",
+    "source_authority": "International Organization for Standardization (ISO) / IEC",
+    "retrieved_at": "2026-03-01T00:00:00Z",
+    "description": "International standard specifying requirements for establishing, implementing, and continually improving an AIMS.",
+    "primary_functions": [
+      "AI Policy",
+      "Risk Assessment",
+      "Impact Assessment",
+      "Data Governance",
+      "Lifecycle Controls"
+    ]
+  },
+  {
+    "framework_id": "soc2-type2",
+    "name": "AICPA SOC 2 Type II",
+    "version": "Trust Services Criteria 2022",
+    "source_authority": "American Institute of CPAs (AICPA)",
+    "retrieved_at": "2026-02-20T00:00:00Z",
+    "description": "Attestation of controls relevant to security, availability, processing integrity, confidentiality, and privacy over time.",
+    "primary_functions": [
+      "Security (CC)",
+      "Availability (A)",
+      "Processing Integrity (PI)",
+      "Confidentiality (C)",
+      "Privacy (P)"
+    ]
+  },
+  {
+    "framework_id": "eu-ai-act",
+    "name": "EU Artificial Intelligence Act (Regulation 2024/1689)",
+    "version": "Official Journal L 2024/1689",
+    "source_authority": "European Parliament & Council of the European Union",
+    "retrieved_at": "2026-04-12T00:00:00Z",
+    "description": "Harmonized rules on AI systems categorizing risk from unacceptable to minimal, mandating technical documentation and governance.",
+    "primary_functions": [
+      "Prohibited AI",
+      "High-Risk AI",
+      "Transparency Obligations",
+      "General Purpose AI",
+      "Enforcement & Penalties"
+    ]
+  }
+]

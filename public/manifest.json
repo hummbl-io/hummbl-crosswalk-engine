@@ -1,0 +1,9 @@
+{
+  "name": "HUMMBL Crosswalk Engine",
+  "short_name": "Crosswalk",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b0f17",
+  "theme_color": "#12633c",
+  "description": "Governed framework-to-primitive mapping engine for compliance standards at crosswalk.hummbl.dev"
+}

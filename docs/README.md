@@ -6,7 +6,7 @@ regenerate rather than hand-edit.
 
 | Directory | Purpose | Files |
 | --- | --- | ---: |
-| `architecture/` | specs, templates, option spaces, reference maps | 1 |
+| `architecture/` | specs, templates, option spaces, reference maps | 2 |
 | `audits/` | audits, inventories and scans | 1 |
 | `issue-promotions/` |  | 1 |
 | `research/` | research notes and digests | 1 |

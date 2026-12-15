@@ -37,7 +37,7 @@ Every transition records its source artifact and exact version, reviewer, decisi
 
 A future versioned packet schema should preserve at least the source URI or publisher identifier, retrieval time, exact raw evidence digest, claim text and locator, referent identifier with namespace, modality, language identifiers as supplied by the source, declared capability, and uncertainty. This list is a design requirement, not a statement that all current research packets contain these fields. Preserve the source's literal identifiers. Do not infer equivalence among `nb`, `nob`, ISO 639 codes, Glottocodes, script tags, or a service's locale codes without a separately sourced equivalence claim. A catalog declaration, sample corpus tag, supported processing feature, licensing right, and usage quality are distinct predicates.
 
-For the ParlaMint-NO lane specifically, CLARIN VLO indexing, publisher CMDI metadata in [agents#810](https://github.com/hummbl-io/agents/pull/810), and two members observed from a partial TEI archive in [agents#812](https://github.com/hummbl-io/agents/pull/812) are three evidence views of one resource, not three independent confirmations. A partial archive and one proceedings component cannot establish whole-corpus counts or rights.
+For the ParlaMint-NO lane specifically, CLARIN VLO indexing, publisher CMDI metadata in [agents#810](https://github.com/hummbl-io/agents/pull/810) (internal repo — fleet members only), and two members observed from a partial TEI archive in [agents#812](https://github.com/hummbl-io/agents/pull/812) (internal repo — fleet members only) are three evidence views of one resource, not three independent confirmations. A partial archive and one proceedings component cannot establish whole-corpus counts or rights.
 
 ### Reviewed source
 
@@ -60,7 +60,7 @@ Promotion requires a distinct non-author check of source authority, exact eviden
 3. Add a dedicated packet parser in the engine that rejects unknown packet versions and records parse errors without writing corpus rows. Its tests use synthetic evidence only.
 4. Add a separate proposal transform with explicit source and receipt inputs. Output to a staging path, never directly to `frameworks/**/crosswalk.jsonl`.
 5. Add an accepting corpus gate for the chosen row schema and a human or eligible non-author promotion receipt. Keep the existing candidate corpus valid until a reviewed migration has a reversible plan.
-6. Test Atlas and Axis receivers separately. [Atlas#27](https://github.com/hummbl-io/hummbl-intel-atlas/pull/27) proposes a SourceAtom type boundary; it does not admit research packets. No transform here may emit SourceAtom or contradiction records by default.
+6. Test Atlas and Axis receivers separately. [Atlas#27](https://github.com/hummbl-io/hummbl-intel-atlas/pull/27) (internal repo — fleet members only) proposes a SourceAtom type boundary; it does not admit research packets. No transform here may emit SourceAtom or contradiction records by default.
 
 ## Minimum adversarial cases for the future implementation
 

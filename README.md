@@ -38,3 +38,7 @@ visibility: private
 ```bash
 python scripts/validate_repository.py
 ```
+
+## License
+
+Apache License 2.0 — see [LICENSE](LICENSE).

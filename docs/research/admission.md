@@ -28,4 +28,4 @@ If it produces tooling only, consolidate into `hummbl-toolkit`.
 
 ## Retirement rule
 
-If it becomes only a methodology note, consolidate into `hummbl-papers` or `hummbl-io/docs`.
+If it becomes only a methodology note, consolidate into `hummbl-papers` or `hummbl-io/docs` (internal repo — fleet members only).

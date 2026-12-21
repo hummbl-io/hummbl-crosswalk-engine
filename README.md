@@ -36,8 +36,27 @@ visibility: public
 ## First validation
 
 ```bash
-python scripts/validate_repository.py
+python3 scripts/validate_repository.py
+python3 -m unittest discover -s tests -v
 ```
+
+Both commands use only the Python 3.11+ standard library. The validator
+checks required files, parses nonblank JSONL lines and checks every
+`*.json` example under `fixtures/crosswalk-row/` and
+`fixtures/framework-source/` against the corresponding engine schema.
+Each directory must contain `valid-minimal.json`. Keep examples synthetic.
+Use temporary files in tests for cases that should fail.
+
+The checker supports the two current flat object schemas. It rejects
+unsupported constraints, duplicate JSON keys, non-finite numbers and
+whitespace-only required text. It preserves the engine's mapping vocabulary
+and rejects extra fields, including research packet markers.
+
+A passing example demonstrates structure only. Source authority, receipt
+links, rights and promotion still require separate review. The
+[promotion proposal](docs/architecture/research-packet-promotion-contract.md)
+records the differences with the candidate corpus. These checks never
+translate or publish rows.
 
 ## License
 

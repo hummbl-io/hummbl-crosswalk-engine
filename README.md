@@ -30,7 +30,7 @@ This repo is not:
 phase: -1-admission
 status: incubating
 canonicality: candidate
-visibility: private
+visibility: public
 ```
 
 ## First validation

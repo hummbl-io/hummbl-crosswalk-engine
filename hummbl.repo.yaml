@@ -1,7 +1,7 @@
 repo:
   name: hummbl-crosswalk-engine
   owner: hummbl-io
-  visibility: private
+  visibility: public
   phase: "-1-admission"
   status: incubating
   default_branch: main
